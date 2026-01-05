@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ada Pesan Untukmu! 💌</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="floating-container"></div>
+
+    <div class="container d-flex justify-content-center align-items-center min-vh-100">
+        <div class="main-card p-4 shadow-lg text-center" style="max-width: 400px;">
+            <div class="wa-header d-flex align-items-center mb-4 p-2">
+                <div class="avatar-cat me-3">🐱</div>
+                <div class="text-start">
+                    <div class="fw-bold" style="color: #856404;">Panji</div>
+                    <small class="text-success">● Online</small>
+                </div>
+            </div>
+
+            <div class="chat-area mb-4">
+                <div id="message-bubble" class="wa-bubble-left animate__animated animate__zoomIn">
+                    Haiii sayangggg, Happy Birthday.. 🎂💛
+                </div>
+            </div>
+
+            <button id="next-btn" class="btn btn-golden w-100" onclick="nextMessage()">
+                Lanjut <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        const messages = [
+            "HHaiii sayangggg, Happy Birthday.. 🎂💛",
+            "Another birthday comes, and once again, our paths meet at this moment. ✨",
+            "We’ve been through distance, silence, and time apart, yet here we are again....",
+            "Not every story gets a second chapter, and I’m grateful that ours does. 🐱🎁",
+            "This year, I hope you grow stronger, happier, and more confident in who you are.",
+            "Thank you for choosing to try again, to believe again, and to walk forward with me.",
+            "Happy Birthday. May this new year be kinder to you and to us. 💛"
+        ];
+        let currentStep = 0;
+
+        function nextMessage() {
+            currentStep++;
+            const bubble = document.getElementById('message-bubble');
+            const btn = document.getElementById('next-btn');
+
+            if (currentStep < messages.length) {
+                bubble.classList.remove('animate__zoomIn');
+                bubble.classList.add('animate__fadeOutLeft');
+                setTimeout(() => {
+                    bubble.innerText = messages[currentStep];
+                    bubble.classList.remove('animate__fadeOutLeft');
+                    bubble.classList.add('animate__zoomIn');
+                    if (currentStep === messages.length - 1) btn.innerText = "BUKA HADIAH! 🎁";
+                }, 500);
+            } else {
+                window.location.href = "celebration.html";
+            }
+        }
+    </script>
+</body>
+</html>

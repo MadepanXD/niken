@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sayang! 💛</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Pacifico&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { 
+            overflow-y: auto !important; 
+            font-family: 'Fredoka', sans-serif;
+        }
+        .celebration-container { padding-top: 50px; padding-bottom: 120px; }
+        
+        /* 3 Slot Polaroid Style */
+        .photo-frame {
+            width: 100%; max-width: 280px; background: white; 
+            padding: 15px 15px 35px 15px; border-radius: 5px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15); margin: 20px auto;
+            border: 1px solid #eee; transition: 0.4s ease;
+        }
+        .photo-frame:hover { transform: scale(1.08) rotate(0deg) !important; z-index: 10; }
+        .photo-frame img { width: 100%; height: 250px; object-fit: cover; border: 1px solid #f0f0f0; }
+        .polaroid-text { font-family: 'Pacifico', cursive; margin-top: 15px; color: #555; font-size: 1.1rem; }
+
+        /* Floating Music Button */
+        .music-control {
+            position: fixed; bottom: 30px; left: 30px; z-index: 10000;
+            background: white; padding: 10px 20px; border-radius: 50px;
+            box-shadow: 0 10px 25px rgba(255, 193, 7, 0.4);
+            display: flex; align-items: center; cursor: pointer;
+            border: 2px solid #ffc107; transition: 0.3s;
+        }
+        .music-control:hover { transform: scale(1.1); }
+        .music-icon { font-size: 1.5rem; margin-right: 10px; animation: spin 3s linear infinite; animation-play-state: paused; }
+        .music-control.playing .music-icon { animation-play-state: running; }
+        
+        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+        .love-letter {
+            background: rgba(255, 255, 255, 0.85); border-radius: 40px;
+            padding: 40px; margin-top: 50px; border: 3px dashed #ffc107;
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body>
+    <div id="floating-container"></div>
+
+    <div class="music-control animate__animated animate__fadeInLeft" onclick="toggleMusic()">
+        <span class="music-icon">💿</span>
+        <span id="musicText" style="font-weight: 600; color: #856404;">Putar Lagu 🎵</span>
+    </div>
+
+    <audio id="mySong" loop>
+        <source src="lagu.mp3" type="audio/mpeg">
+        Browser kamu tidak mendukung pemutar musik.
+    </audio>
+
+    <div class="container celebration-container text-center">
+        <h1 class="premium-title animate__animated animate__bounceInDown">Happy Birthday, Sayang!! 🎂</h1>
+        <p class="animate__animated animate__fadeInUp animate__delay-1s" style="font-size: 1.5rem; color: #856404; font-family: 'Pacifico';">to My Love yang paling cantik banget 💛</p>
+
+        <div class="row justify-content-center mt-5">
+            <div class="col-md-4 col-sm-6 animate__animated animate__zoomIn animate__delay-1s">
+                <div class="photo-frame" style="transform: rotate(-4deg);">
+                    <img src="https://cdn.discordapp.com/attachments/1309014782875140136/1457588486466175098/WhatsApp_Image_2026-01-05_at_12.14.31_1050332e.jpg?ex=695c8c8f&is=695b3b0f&hm=9143f2f182516db4d9cda7fe59b1b4140b9470a3539523308ee1dd3bf659a19a&" alt="Foto 1">
+                    <p class="polaroid-text">Its us! ☀️</p>
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-6 animate__animated animate__zoomIn animate__delay-2s">
+                <div class="photo-frame" style="transform: rotate(3deg);">
+                    <img src="https://cdn.discordapp.com/attachments/1309014782875140136/1457590211432288356/WhatsApp_Image_2026-01-05_at_12.22.53_80136442.jpg?ex=695c8e2b&is=695b3cab&hm=dba816baa1652a3a2244c6655c05b257ee39a4f7fbc61b8b5b0b142fbd8a5a84&" alt="Foto 2">
+                    <p class="polaroid-text">The Prettiest 🌸</p>
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-6 animate__animated animate__zoomIn animate__delay-3s">
+                <div class="photo-frame" style="transform: rotate(-2deg);">
+                    <img src="https://cdn.discordapp.com/attachments/1309014782875140136/1457588593626316966/IMG-20260105-WA0018.jpg?ex=695c8ca9&is=695b3b29&hm=4a37d3920ff7effb55baa306946eff46193c7b3eae568f1a78b7b9f2308484dc&" alt="Foto 3">
+                    <p class="polaroid-text">Cutie Pie 🐱</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row justify-content-center mt-4">
+            <div class="col-md-10">
+                <div class="love-letter shadow-sm animate__animated animate__fadeInUp animate__delay-3s">
+                    <h3 style="font-family: 'Fredoka'; color: #856404; font-weight: 600;">A Message...</h3>
+                    <div class="divider"></div>
+                    <p id="typewriter" style="color: #4a3701; line-height: 2; font-size: 1.1rem; font-weight: 600;"></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-5 animate__animated animate__heartBeat animate__infinite">
+            <p style="color: #856404; font-weight: 600;">Click kucingnya sayang!</p>
+            <div class="moving-cat" style="font-size: 5rem; cursor: pointer;" onclick="fireworks()">🐱</div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        const song = document.getElementById('mySong');
+        const musicControl = document.querySelector('.music-control');
+        const musicText = document.getElementById('musicText');
+
+        function toggleMusic() {
+            if (song.paused) {
+                song.play();
+                musicControl.classList.add('playing');
+                musicText.innerText = "Lagi Berputar... ✨";
+            } else {
+                song.pause();
+                musicControl.classList.remove('playing');
+                musicText.innerText = "Lagu Berhenti 🎵";
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            fireworks();
+            typeWriter();
+        });
+
+        function fireworks() {
+            var duration = 5 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+            function randomInRange(min, max) { return Math.random() * (max - min) + min; }
+
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+                if (timeLeft <= 0) return clearInterval(interval);
+                var particleCount = 50 * (timeLeft / duration);
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+        }
+
+        const text = "On your birthday, I keep thinking about how funny life can biii. We once walked our own ways, thinking our story had already ended right there… but somehow, the universe had other plans. Thank you for choosing to show up in my life again. You’re such a good person, and honestly, I’m sooo lucky I met you back when we were in high school haha. Even now, you’re still the kind of soul that makes everything feel calmer just by being you. Thank you for helping me through the days before this, when things felt heavy and I didn’t even know how to explain it. I really thought our story was done… but the more time passed, the clearer it became. You are truly the person I’ve been looking for. You’re so kind, my love, in ways you might not even notice, but I feel it every single dayyyy. I hope whatever felt missing yesterday, we can slowly make it perfect together in the days ahead no rush, just us, learning and growing side by side. Happy birthday, loveee. I hope life keeps being gentle with you, and I hope I still get to be part of your days, your laughs, and your future. I love you, sayanggg 💛✨";
+        let i = 0;
+        function typeWriter() {
+            if (i < text.length) {
+                document.getElementById("typewriter").innerHTML += text.charAt(i);
+                i++;
+                setTimeout(typeWriter, 50);
+            }
+        }
+    </script>
+</body>
+</html>
